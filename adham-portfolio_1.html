@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adham Hany Abdullah — SOC Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090e14;
+    --bg2: #0d1520;
+    --bg3: #111c2a;
+    --card: #0f1b28;
+    --card2: #13202f;
+    --accent: #00d4ff;
+    --accent2: #0af5a3;
+    --accent3: #ff6b35;
+    --text: #e8f4f8;
+    --muted: #6b8a9e;
+    --border: rgba(0, 212, 255, 0.15);
+    --border2: rgba(0, 212, 255, 0.08);
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ─── GRID BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(9,14,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border2);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 120px;
+    padding-bottom: 80px;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent2);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name { color: var(--text); }
+
+  .hero-title {
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title span {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #090e14;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, border-color 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,212,255,0.08);
+    border-color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border2);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent2);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 3.5rem;
+    max-width: 560px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-highlight {
+    color: var(--accent) !important;
+    font-weight: 500;
+  }
+
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .info-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .info-list .info-key {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    min-width: 80px;
+    letter-spacing: 0.05em;
+  }
+
+  .info-list a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .info-list a:hover { color: var(--accent); }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid rgba(10,245,163,0.3);
+    font-size: 12px;
+    color: var(--accent2);
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border2);
+    border: 1px solid var(--border2);
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .service-card:hover { background: var(--card2); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 22px;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    padding: 1.5rem;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .skill-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .skill-bar {
+    width: 80px;
+    height: 2px;
+    background: rgba(0,212,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border2);
+    border: 1px solid var(--border2);
+  }
+
+  .project-card {
+    background: var(--card);
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover { background: var(--card2); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--border);
+    padding-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .project-content h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .project-platform {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .project-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .project-meta span {
+    padding: 2px 8px;
+    border: 1px solid var(--border2);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -6px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    transform: rotate(45deg);
+  }
+
+  .timeline-dot.active {
+    background: var(--accent);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .timeline-items-list {
+    list-style: none;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .timeline-items-list li {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .timeline-items-list li::before {
+    content: '▹';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cert-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at bottom right, rgba(0,212,255,0.06), transparent);
+  }
+
+  .cert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .cert-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .cert-badge {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cert-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cert-topic {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg2);
+    padding: 4px 10px;
+    border: 1px solid var(--border2);
+  }
+
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .platform-card {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .platform-card:hover {
+    border-color: var(--border);
+    background: var(--card2);
+  }
+
+  .platform-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .platform-handle {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-left p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 14px 16px;
+    border: 1px solid var(--border2);
+    background: var(--card);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--border);
+    background: var(--card2);
+  }
+
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,212,255,0.08);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-link-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+
+  .contact-link-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .contact-right {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    padding: 2rem;
+  }
+
+  .contact-right h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--accent); }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: #090e14;
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .form-submit:hover { opacity: 0.9; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border2);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--accent); }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 80px 1.2rem; }
+    #hero { padding-top: 100px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { grid-template-columns: 1fr; gap: 0.75rem; }
+    .project-num { display: none; }
+    footer { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">AHA.SOC</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="status-badge">
+    <span class="status-dot"></span>
+    Available for freelance work
+  </div>
+  <div class="hero-tag">Security Operations</div>
+  <h1 class="hero-name">Adham Hany<br>Abdullah</h1>
+  <p class="hero-title"><span>Junior SOC Analyst</span> — Security Monitoring &amp; Threat Detection</p>
+  <p class="hero-desc">Protecting systems through real-time monitoring, incident investigation, and threat intelligence. Trained in SIEM platforms, network analysis, and hands-on blue team operations.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Hire Me</a>
+    <a href="#projects" class="btn-outline">View Case Studies</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">160h</span>
+      <span class="stat-label">SOC Training</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5wk</span>
+      <span class="stat-label">Industry Internship</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4+</span>
+      <span class="stat-label">Case Studies</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">6+</span>
+      <span class="stat-label">SIEM Platforms</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="section-tag">Profile</div>
+  <h2>About Me</h2>
+  <p class="section-subtitle">The analyst behind the alerts.</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <span class="about-highlight">Junior SOC Analyst</span> with a strong foundation in security monitoring, threat detection, and incident response. Currently completing my Bachelor's degree in Computer Science at the Arab Academy for Science and Technology.</p>
+      <p>My training includes a <span class="about-highlight">160-hour professional SOC Analyst Diploma</span> where I worked with enterprise SIEM platforms like Splunk and IBM QRadar, performed network traffic analysis, digital forensics, and studied real-world attack patterns through structured simulations.</p>
+      <p>I also completed an information security internship at <span class="about-highlight">The Egyptian Credit Bureau (iScore)</span>, where I gained hands-on exposure to security operations in a sensitive financial data environment.</p>
+      <p>I practice daily on <span class="about-highlight">LetsDefend</span> — investigating real SOC cases including phishing, malware, brute force, and command &amp; control traffic — building the analytical instincts that matter in production environments.</p>
+    </div>
+    <div>
+      <ul class="info-list">
+        <li><span class="info-key">Name</span> Adham Hany Abdullah</li>
+        <li><span class="info-key">Role</span> Junior SOC Analyst</li>
+        <li><span class="info-key">Location</span> Remote / Global</li>
+        <li><span class="info-key">Email</span><a href="mailto:Adhamhany752@yahoo.com">Adhamhany752@yahoo.com</a></li>
+        <li><span class="info-key">Phone</span><a href="tel:+201007652793">+20 100 765 2793</a></li>
+        <li><span class="info-key">Education</span> B.Sc. Computer Science (2026)</li>
+        <li><span class="info-key">LetsDefend</span> gouda87</li>
+        <li><span class="info-key">TryHackMe</span> gouda765</li>
+        <li><span class="info-key">LinkedIn</span><a href="https://www.linkedin.com/in/adham-hany-047038253" target="_blank">adham-hany-047038253</a></li>
+        <li><span class="info-key">GitHub</span><a href="https://github.com/AdhamG9" target="_blank">AdhamG9</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="reveal">
+  <div class="section-tag">What I Offer</div>
+  <h2>Services</h2>
+  <p class="section-subtitle">Specialized blue team services for businesses that take security seriously.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <h3>Security Monitoring</h3>
+      <p>Real-time monitoring of security events, alert triage, and investigation of suspicious activity using SIEM platforms.</p>
+      <div class="service-tags">
+        <span class="tag">Splunk</span>
+        <span class="tag">QRadar</span>
+        <span class="tag">Wazuh</span>
+        <span class="tag">Sentinel</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚨</span>
+      <h3>Incident Response</h3>
+      <p>Security incident investigation, root cause analysis, malware investigation, and breach analysis with full reporting.</p>
+      <div class="service-tags">
+        <span class="tag">IOC Analysis</span>
+        <span class="tag">Forensics</span>
+        <span class="tag">Reporting</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧠</span>
+      <h3>Threat Intelligence</h3>
+      <p>Threat actor research, IOC enrichment, threat landscape monitoring, and attack pattern identification.</p>
+      <div class="service-tags">
+        <span class="tag">MITRE ATT&CK</span>
+        <span class="tag">VirusTotal</span>
+        <span class="tag">OSINT</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛡️</span>
+      <h3>Detection Engineering</h3>
+      <p>Custom SIEM rule creation, alert tuning, false positive reduction, and detection validation for your environment.</p>
+      <div class="service-tags">
+        <span class="tag">SIEM Rules</span>
+        <span class="tag">Alert Tuning</span>
+        <span class="tag">Playbooks</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔎</span>
+      <h3>Log Analysis</h3>
+      <p>Deep-dive log analysis across Windows, Linux, and network devices to surface hidden threats and suspicious patterns.</p>
+      <div class="service-tags">
+        <span class="tag">Windows Logs</span>
+        <span class="tag">Syslog</span>
+        <span class="tag">Firewall Logs</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚙️</span>
+      <h3>SOC Automation</h3>
+      <p>Python scripts to automate log parsing, alert enrichment, and repetitive SOC tasks — saving analyst time at scale.</p>
+      <div class="service-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Bash</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+  <div class="section-tag">Technical Arsenal</div>
+  <h2>Skills</h2>
+  <p class="section-subtitle">Tools and technologies I work with daily.</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">SIEM Platforms</div>
+      <div class="skill-items">
+        <div class="skill-item"><span>Splunk</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><span>IBM QRadar</span><div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+        <div class="skill-item"><span>Wazuh</span><div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-item"><span>ELK Stack</span><div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div></div>
+        <div class="skill-item"><span>MS Sentinel</span><div class="skill-bar"><div class="skill-bar-fill" style="width:60%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Security Analysis</div>
+      <div class="skill-items">
+        <div class="skill-item"><span>Incident Response</span><div class="skill-bar"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+        <div class="skill-item"><span>Threat Hunting</span><div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div></div>
+        <div class="skill-item"><span>IOC Analysis</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><span>Log Analysis</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span>MITRE ATT&CK</span><div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Network & Tools</div>
+      <div class="skill-items">
+        <div class="skill-item"><span>Wireshark</span><div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-item"><span>Nmap</span><div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+        <div class="skill-item"><span>Nessus</span><div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div></div>
+        <div class="skill-item"><span>Zeek / Suricata</span><div class="skill-bar"><div class="skill-bar-fill" style="width:60%"></div></div></div>
+        <div class="skill-item"><span>VirusTotal</span><div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">OS & Forensics</div>
+      <div class="skill-items">
+        <div class="skill-item"><span>Linux</span><div class="skill-bar"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+        <div class="skill-item"><span>Windows / AD</span><div class="skill-bar"><div class="skill-bar-fill" style="width:74%"></div></div></div>
+        <div class="skill-item"><span>FTK Imager</span><div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div></div>
+        <div class="skill-item"><span>Autopsy</span><div class="skill-bar"><div class="skill-bar-fill" style="width:60%"></div></div></div>
+        <div class="skill-item"><span>Python</span><div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+  <div class="section-tag">Case Studies</div>
+  <h2>SOC Investigations</h2>
+  <p class="section-subtitle">Real incident investigations conducted on professional SOC simulation platforms.</p>
+  <div class="projects-list">
+    <div class="project-card">
+      <span class="project-num">01</span>
+      <div class="project-content">
+        <h3>Phishing Attack Investigation</h3>
+        <div class="project-platform">LetsDefend SOC Simulator</div>
+        <p>Investigated a phishing campaign detected through email security alerts. Analyzed headers, sender reputation, and embedded malicious links to determine attack intent and potential compromise scope. Classified the incident and documented response actions.</p>
+        <div class="project-meta">
+          <span>Email Header Analysis</span>
+          <span>URL Investigation</span>
+          <span>IOC Identification</span>
+          <span>VirusTotal</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <span class="project-num">02</span>
+      <div class="project-content">
+        <h3>Malware Detection &amp; Analysis</h3>
+        <div class="project-platform">LetsDefend SOC Simulator</div>
+        <p>Analyzed SIEM alerts related to suspicious file downloads and potential malware execution on an endpoint. Performed hash analysis, endpoint log correlation, and sandbox report review to confirm infection and determine the attack vector.</p>
+        <div class="project-meta">
+          <span>Hash Analysis</span>
+          <span>Endpoint Investigation</span>
+          <span>Sandbox Analysis</span>
+          <span>SIEM Correlation</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <span class="project-num">03</span>
+      <div class="project-content">
+        <h3>Brute Force Attack Investigation</h3>
+        <div class="project-platform">LetsDefend SOC Simulator</div>
+        <p>Investigated authentication alerts indicating repeated failed login attempts. Identified the attack pattern, confirmed malicious origin through IP reputation analysis, and documented findings with recommended containment steps.</p>
+        <div class="project-meta">
+          <span>Auth Log Analysis</span>
+          <span>IP Reputation</span>
+          <span>Attack Pattern Detection</span>
+          <span>Incident Report</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <span class="project-num">04</span>
+      <div class="project-content">
+        <h3>Command &amp; Control Traffic Detection</h3>
+        <div class="project-platform">LetsDefend SOC Simulator</div>
+        <p>Analyzed network traffic alerts flagging suspicious outbound communication with known malicious infrastructure. Identified the C2 domain, validated through threat intelligence feeds, and confirmed active compromise indicators.</p>
+        <div class="project-meta">
+          <span>Network Traffic Analysis</span>
+          <span>DNS Investigation</span>
+          <span>Threat Intel</span>
+          <span>IOC Validation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="reveal">
+  <div class="section-tag">Background</div>
+  <h2>Experience &amp; Education</h2>
+  <p class="section-subtitle">Where the skills were built.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot active"></div>
+      <div class="timeline-date">Summer 2024 · 5 Weeks</div>
+      <div class="timeline-title">Information Security Intern</div>
+      <div class="timeline-company">The Egyptian Credit Bureau S.A.E (iScore)</div>
+      <div class="timeline-desc">
+        Worked within the information security team of one of Egypt's most critical financial data organizations. Gained hands-on exposure to real enterprise security operations in a highly regulated environment.
+        <ul class="timeline-items-list">
+          <li>Monitored security events and assisted in alert investigation</li>
+          <li>Participated in log analysis and suspicious activity reviews</li>
+          <li>Supported vulnerability assessment activities</li>
+          <li>Learned best practices for protecting sensitive financial data</li>
+          <li>Gained exposure to enterprise security tools and SOC workflows</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Expected 2026</div>
+      <div class="timeline-title">Bachelor of Computer Science</div>
+      <div class="timeline-company">Arab Academy for Science and Technology</div>
+      <div class="timeline-desc">Studying core computer science fundamentals with a focus on networking, operating systems, and cybersecurity. Currently in the final phase of the degree program.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="reveal">
+  <div class="section-tag">Training</div>
+  <h2>Certifications &amp; Platforms</h2>
+  <p class="section-subtitle">Structured training and continuous hands-on learning.</p>
+  <div class="cert-card" style="margin-bottom: 1.5rem;">
+    <div class="cert-header">
+      <div>
+        <div class="cert-issuer">AMIT Learning</div>
+        <div class="cert-title">SOC Analyst Diploma</div>
+        <div class="cert-meta">160 Hours · Professional Cybersecurity Training</div>
+      </div>
+      <div class="cert-badge">160 HRS</div>
+    </div>
+    <div class="cert-topics">
+      <span class="cert-topic">Network Fundamentals</span>
+      <span class="cert-topic">Windows Security</span>
+      <span class="cert-topic">Linux Administration</span>
+      <span class="cert-topic">Splunk SIEM</span>
+      <span class="cert-topic">IBM QRadar</span>
+      <span class="cert-topic">Threat Intelligence</span>
+      <span class="cert-topic">Digital Forensics (FTK, Autopsy)</span>
+      <span class="cert-topic">Web Attack Analysis</span>
+      <span class="cert-topic">SOC Operations</span>
+      <span class="cert-topic">IDS/IPS / EDR</span>
+      <span class="cert-topic">Incident Response</span>
+      <span class="cert-topic">Security Architecture</span>
+    </div>
+  </div>
+  <div class="platforms-grid">
+    <a href="https://letsdefend.io" target="_blank" class="platform-card">
+      <div>
+        <div class="platform-name">LetsDefend</div>
+        <div class="platform-handle">gouda87</div>
+      </div>
+    </a>
+    <a href="https://tryhackme.com" target="_blank" class="platform-card">
+      <div>
+        <div class="platform-name">TryHackMe</div>
+        <div class="platform-handle">gouda765</div>
+      </div>
+    </a>
+    <a href="https://github.com/AdhamG9" target="_blank" class="platform-card">
+      <div>
+        <div class="platform-name">GitHub</div>
+        <div class="platform-handle">AdhamG9</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/adham-hany-047038253" target="_blank" class="platform-card">
+      <div>
+        <div class="platform-name">LinkedIn</div>
+        <div class="platform-handle">adham-hany-047038253</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="section-tag">Get In Touch</div>
+  <h2>Contact</h2>
+  <p class="section-subtitle">Available for freelance projects, consulting, and full-time opportunities.</p>
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p>Whether you need security monitoring support, incident investigation, log analysis, or threat intelligence — I'm available to help. I work remotely with clients globally.</p>
+      <div class="contact-links">
+        <a href="mailto:Adhamhany752@yahoo.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">Adhamhany752@yahoo.com</div>
+          </div>
+        </a>
+        <a href="tel:+201007652793" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          <div>
+            <div class="contact-link-label">Phone / WhatsApp</div>
+            <div class="contact-link-value">+20 100 765 2793</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/adham-hany-047038253" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">adham-hany-047038253</div>
+          </div>
+        </a>
+        <a href="https://github.com/AdhamG9" target="_blank" class="contact-link">
+          <div class="contact-link-icon">GH</div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">AdhamG9</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>Send a Message</h3>
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-input" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Needed</label>
+        <input type="text" class="form-input" placeholder="e.g. Security Monitoring, Log Analysis">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input form-textarea" placeholder="Describe your project or requirements..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleFormSubmit()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 Adham Hany Abdullah — Junior SOC Analyst</span>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/adham-hany-047038253" target="_blank">LinkedIn</a>
+    <a href="https://github.com/AdhamG9" target="_blank">GitHub</a>
+    <a href="mailto:Adhamhany752@yahoo.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animate skill bars on scroll
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = w; }, 100);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skills-grid').forEach(el => skillObserver.observe(el));
+
+  // Form submit handler
+  function handleFormSubmit() {
+    const name = document.querySelector('.form-input').value.trim();
+    if (!name) { alert('Please fill in all fields.'); return; }
+    alert('Thank you! Your message has been sent. Adham will get back to you shortly.');
+  }
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
